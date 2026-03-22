@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import api from '../api/client';
 import { AnnouncementBar } from '../components/sections/AnnouncementBar';
 import { HeroSection } from '../components/sections/HeroSection';
 import { IconGrid } from '../components/sections/IconGrid';
 import { ProductGrid } from '../components/sections/ProductGrid';
+import { useAuthContext } from '../App';
 
 const LandingPage = () => {
+  const navigate = useNavigate();
+  const { isAuthed } = useAuthContext();
   const [content, setContent] = useState({ announcement: null, hero: null, icons: [] });
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -37,10 +41,18 @@ const LandingPage = () => {
         isActive={content.announcement?.isActive}
       />
       <header className="top-nav">
-        <div className="logo">toposel</div>
+        <button className="icon-btn" aria-label="Menu">☰</button>
+        <div className="logo">SHOP.CO</div>
         <div className="nav-actions">
-          <a href="#products">Shop</a>
-          <a href="/admin">Admin</a>
+          <button className="icon-btn" aria-label="Search">🔍</button>
+          <button className="icon-btn" aria-label="Cart">🛒</button>
+          <button
+            className="icon-btn"
+            aria-label="Profile / Admin"
+            onClick={() => navigate(isAuthed ? '/admin' : '/login')}
+          >
+            👤
+          </button>
         </div>
       </header>
 
@@ -52,6 +64,13 @@ const LandingPage = () => {
         <>
           <HeroSection hero={content.hero} />
           <IconGrid items={content.icons} />
+          <div className="promo-banner">
+            <img
+              src="/image.png"
+              alt="Model wearing shirt"
+              loading="lazy" 
+            />
+          </div>
           <div id="products" className="section-heading">
             <div>
               <p className="eyebrow">New Arrival</p>

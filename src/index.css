@@ -1,14 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
-  --bg: #f6f7fb;
+  --bg: #ffffff;
   --card: #ffffff;
-  --ink: #11111a;
-  --muted: #606272;
-  --primary: #11111a;
-  --accent: #0f6fff;
-  --border: #e6e8f0;
-  --shadow: 0 20px 60px rgba(17, 17, 26, 0.08);
+  --ink: #0b0b0f;
+  --muted: #6b6d73;
+  --primary: #0b0b0f;
+  --accent: #0b0b0f;
+  --border: #e6e6e9;
+  --shadow: 0 12px 36px rgba(0, 0, 0, 0.04);
 }
 
 * {
@@ -42,12 +42,17 @@ img {
   align-items: center;
   justify-content: space-between;
   padding: 1rem 1.25rem;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
 .logo {
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
+  font-size: 1.1rem;
 }
 
 .nav-actions {
@@ -56,38 +61,38 @@ img {
   align-items: center;
 }
 
+.icon-btn {
+  background: none;
+  border: none;
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
 .announcement {
-  background: var(--ink);
+  background: #000;
   color: #fff;
   text-align: center;
-  padding: 0.65rem 1rem;
-  font-size: 0.95rem;
+  padding: 0.55rem 1rem;
+  font-size: 0.93rem;
 }
 
 .announcement a {
   color: #fff;
   font-weight: 600;
+  text-decoration: underline;
 }
 
 .hero {
   position: relative;
-  margin: 0.75rem;
-  padding: 2rem;
-  border-radius: 22px;
-  min-height: 420px;
-  color: #fff;
-  overflow: hidden;
-  background: #111;
+  margin: 1rem 1.1rem;
+  padding: 1.75rem 1.25rem;
+  border-radius: 0;
+  min-height: 0;
+  color: var(--ink);
+  background: #fff;
   background-size: cover;
   background-position: center;
-  box-shadow: var(--shadow);
-}
-
-.hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.35));
+  box-shadow: none;
 }
 
 .hero__content {
@@ -97,25 +102,20 @@ img {
 }
 
 .hero h1 {
-  margin: 0.35em 0 0.25em;
-  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0.25em 0 0.35em;
+  font-size: clamp(2.1rem, 5vw, 2.8rem);
+  line-height: 1.05;
+  text-transform: uppercase;
 }
 
 .hero .sub {
-  margin: 0 0 1.2rem;
-  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 1.4rem;
+  color: var(--muted);
+  max-width: 90%;
 }
 
 .hero__badge {
-  position: absolute;
-  right: 1.5rem;
-  bottom: 1.5rem;
-  background: #fff;
-  color: #111;
-  border-radius: 99px;
-  padding: 0.65rem 1rem;
-  font-weight: 600;
-  z-index: 1;
+  display: none;
 }
 
 .btn {
@@ -123,24 +123,26 @@ img {
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  background: #fff;
-  color: #111;
+  background: #0b0b0f;
+  color: #fff;
   border-radius: 999px;
-  padding: 0.75rem 1.3rem;
+  padding: 0.9rem 1.6rem;
   font-weight: 700;
-  border: 1px solid transparent;
+  letter-spacing: 0.01em;
+  border: 1px solid #0b0b0f;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.15s ease;
 }
 
 .btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
 
 .btn.ghost {
   background: transparent;
-  border: 1px solid var(--border);
+  color: var(--ink);
+  border: 1px solid var(--ink);
 }
 
 .btn.danger {
@@ -150,27 +152,45 @@ img {
 }
 
 .icons {
-  margin: 1.5rem 1rem;
-  padding: 1rem;
-  background: var(--card);
-  border-radius: 18px;
+  margin: 1.2rem 1rem 0.5rem;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 1rem;
-  box-shadow: var(--shadow);
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.5rem;
+  box-shadow: none;
 }
 
 .icon-card {
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  padding: 0.35rem 0.35rem 0.75rem;
 }
 
 .icon-card img {
-  width: 40px;
-  height: 40px;
+  width: 20px;
+  height: 20px;
   object-fit: contain;
+  opacity: 0.7;
+}
+
+.icon-card span {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.promo-banner {
+  margin: 0.25rem 1rem 1.25rem;
+}
+
+.promo-banner img {
+  width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.08);
 }
 
 .section-heading {
@@ -207,9 +227,9 @@ img {
 
 .product-card {
   background: var(--card);
-  border-radius: 16px;
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: var(--shadow);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.06);
   display: flex;
   flex-direction: column;
 }
